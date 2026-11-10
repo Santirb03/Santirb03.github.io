@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#192c27">
+  <meta name="description" content="Lab 3: an interactive Smart Parking prototype inspired by Tec de Monterrey. All parking and sensor data are simulated.">
+  <title>Lab 3 · Smart Parking | Tec de Monterrey</title>
+  <link rel="stylesheet" href="../assets/smart-parking.css">
+  <script src="../assets/smart-parking.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="../index.html"><span class="brand-mark">P<span>•</span></span><span>smartpark<span class="brand-sub">TEC DE MONTERREY</span></span></a>
+    <div class="sidebar-label">WORKSPACE</div>
+    <a class="nav-item active" href="#overview" aria-current="page"><span aria-hidden="true">▦</span> Parking overview <span class="nav-dot"></span></a>
+    <a class="nav-item" href="#campus-reference"><span aria-hidden="true">⌖</span> Campus reference</a>
+    <a class="nav-item" href="../index.html"><span aria-hidden="true">↗</span> My portfolio</a>
+    <div class="sidebar-bottom"><span class="lab-tag">LAB 03</span><h2>A smarter way<br>to find your space.</h2><p>An IoT parking prototype.<br>Built for a connected campus.</p><div class="student"><span class="avatar">SR</span><span>Santiago Rodriguez<small>Student project · 2026</small></span></div></div>
+  </aside>
+  <div class="workspace" id="overview">
+    <header class="topbar"><div><span class="breadcrumb">Campus workspace</span><span class="crumb-separator">/</span><strong>Parking overview</strong></div><span class="demo-badge"><span></span> Simulated data</span></header>
+    <main>
+      <section class="page-heading"><div><p class="eyebrow">CAMPUS QUERÉTARO · LAB 3</p><h1>Every space. At a glance.</h1><p class="subtitle">A live look at campus parking, powered by simulated IoT sensors.</p></div><div class="heading-note"><span class="signal-icon" aria-hidden="true">◉</span><span>Sensor simulation<strong id="simulation-label">Running · every 5 seconds</strong></span></div></section>
+      <section class="metrics" aria-label="Parking dashboard">
+        <article class="metric"><div class="metric-label">Total spaces <span aria-hidden="true">▦</span></div><div class="metric-value" id="total">120</div><p>Across 5 parking zones</p></article>
+        <article class="metric available-metric"><div class="metric-label">Available <span class="status-dot available-dot"></span></div><div class="metric-value" id="available">—</div><p>Ready for your next arrival</p></article>
+        <article class="metric"><div class="metric-label">Occupied <span class="status-dot occupied-dot"></span></div><div class="metric-value" id="occupied">—</div><p>Vehicles currently parked</p></article>
+        <article class="metric"><div class="metric-label">Occupancy <span aria-hidden="true">◔</span></div><div class="metric-value"><span id="occupancy">—</span><span class="percent">%</span></div><div class="occupancy-track" role="progressbar" aria-label="Parking occupancy" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="occupancy-meter"><span id="occupancy-fill"></span></div></article>
+      </section>
+      <div class="content-grid">
+        <section class="panel parking-panel" aria-labelledby="parking-title">
+          <div class="panel-heading"><div><h2 id="parking-title">Parking overview <span class="subtle-tag">MAIN LOT</span></h2><p>Click a space to simulate a vehicle arriving or leaving.</p></div><button type="button" class="icon-button" id="randomize" title="Randomize all parking spaces" aria-label="Randomize all parking spaces">↻</button></div>
+          <div class="map-toolbar"><div class="legend"><span><i class="status-dot available-dot"></i>Available</span><span><i class="status-dot occupied-dot"></i>Occupied</span></div><span class="map-note">SCHEMATIC · 120 SPACES</span></div>
+          <div class="map-scroll" role="region" aria-label="Interactive parking map. Scroll horizontally on small screens." tabindex="0"><div class="parking-map">
+            <div class="map-top"><span class="tree-line" aria-hidden="true">♣ &nbsp; ♣ &nbsp; ♣</span><span>TEC DE MONTERREY <span class="map-divider">/</span> MAIN PARKING</span><span class="north" aria-label="North">↑ N</span></div>
+            <div class="lot" id="parking-lot"></div>
+            <div class="driveway"><span class="entry">↳ ENTRY</span><span class="lane-arrow" aria-hidden="true">→</span><span class="driveway-label">KEEP CLEAR · DRIVE AISLE</span><span class="lane-arrow" aria-hidden="true">→</span><span class="exit">EXIT ↗</span></div>
+          </div></div>
+          <div class="map-footer"><span><span class="status-dot" id="live-dot"></span><span id="map-status">Simulation active</span></span><span id="last-updated">Waiting for first reading…</span></div>
+        </section>
+        <aside class="right-column">
+          <section class="panel simulation-panel" aria-labelledby="controls-title"><div class="section-kicker">THE CONTROL ROOM</div><h2 id="controls-title">Bring the lot to life.</h2><p>Virtual sensors detect arrivals and departures. Every change updates the map and dashboard.</p><button class="primary-button" id="toggle-simulation" type="button" aria-pressed="true"><span id="toggle-icon" aria-hidden="true">Ⅱ</span> <span id="toggle-label">Pause simulation</span></button><div class="simulation-footnote"><span class="status-dot available-dot"></span> 100% simulated. No hardware connected.</div></section>
+          <section class="panel activity-panel" aria-labelledby="activity-title"><div class="activity-heading"><h2 id="activity-title">Recent activity</h2><span class="subtle-tag">LIVE FEED</span></div><p class="activity-description">The latest virtual sensor readings.</p><ol id="activity-list" aria-label="Recent sensor events"></ol></section>
+          <section class="reference-card" id="campus-reference"><img src="../assets/tec-parking-reference.png" alt="Provided aerial reference of the Tec de Monterrey parking lot, with five long parking islands inside a red boundary." width="842" height="568"><div class="reference-overlay"><span>THE REAL-WORLD INSPIRATION</span><h2>Tec de Monterrey</h2><p>Campus Querétaro <a href="../assets/tec-parking-reference.png" target="_blank" rel="noopener" aria-label="Open full parking lot reference image">View reference ↗</a></p></div></section>
+        </aside>
+      </div>
+      <div class="info-strip"><span class="info-icon" aria-hidden="true">i</span><p><strong>A campus idea, made interactive.</strong> Five parking zones inspired by the provided aerial image. This simplified layout demonstrates sensor behavior; it is not a live campus parking service.</p><span class="tech-label">HTML / CSS / JAVASCRIPT</span></div>
+      <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+      <noscript><p class="noscript">Enable JavaScript to use the parking map and sensor simulation.</p></noscript>
+    </main>
+    <footer class="page-footer"><span>Smart Parking · Tec de Monterrey</span><span>Lab 3 <span aria-hidden="true">·</span> Internet of Things prototype</span></footer>
+  </div>
+</body>
+</html>
