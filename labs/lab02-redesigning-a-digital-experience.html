@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 02 — Redesigning a Digital Experience</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f0e7;color:#22201e;font:1rem/1.65 Arial,sans-serif}
+header,footer{background:#171719;color:#fffaf1;padding:1rem max(5vw,1rem)}header a,footer a{color:inherit}
+main{max-width:72rem;margin:auto;padding:2rem 5vw 4rem}h1,h2,h3{font-family:Georgia,serif;line-height:1.15}
+h1{font-size:clamp(2.5rem,7vw,4.6rem);margin:.2em 0}h2{font-size:2rem}section{margin-top:3.2rem}
+a{color:#604c26}p{max-width:72ch}.label{font-weight:bold;color:#604c26}.download{background:#292521;color:white;display:inline-block;padding:.65rem 1rem;border-radius:.35rem}
+.evidence{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}figure{margin:0;background:#fffdf8;border:1px solid #d8cdb9;border-radius:.5rem;overflow:hidden}figure img{display:block;width:100%}figcaption{padding:.8rem}
+.demo{max-width:39rem;background:#fff;border:1px solid #cbd4ec;border-radius:1.2rem;padding:1.4rem;color:#17223c}
+.demo h3{font:700 1.8rem Arial,sans-serif;margin:.6rem 0}.actions{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center}
+button{font:inherit;cursor:pointer;padding:.52rem .8rem;border:1px solid #354fc5;border-radius:.55rem;background:white;color:#243bab}
+button.primary{background:#354fc5;color:white}.status{background:#e4f6ec;color:#135637;padding:.65rem;border-radius:.4rem}.screen-label{color:#52617c;font-weight:bold}
+dialog{border:1px solid #cbd4ec;border-radius:1rem;padding:1.2rem;width:min(90vw,27rem);color:#17223c}dialog::backdrop{background:#17223c88}
+:focus-visible{outline:3px solid #aa631b;outline-offset:3px}summary{cursor:pointer}
+</style>
+</head>
+<body>
+<header><a href="../index.html#labs">Santiago Rodriguez · Labs</a></header>
+<main>
+  <p class="label">Lab 02 · Visual Design + UX/UI</p>
+  <h1>Redesigning a Digital Experience</h1>
+  <p>Read the Michael Bublé article in Spanish after opening it in English. This case study examines Wikipedia’s desktop article language switcher.</p>
+  <a class="download" href="../output/pdf/lab02-redesigning-a-digital-experience.pdf">Open the PDF report</a>
+
+  <section aria-labelledby="current"><h2 id="current">Current experience</h2>
+    <div class="evidence">
+      <figure><a href="../assets/lab02/current-1.jpg"><img src="../assets/lab02/current-1.jpg" alt="English Wikipedia article with the language count next to the title"></a><figcaption><strong>1. Start in English.</strong> Find the “60 languages” control beside the article title.</figcaption></figure>
+      <figure><a href="../assets/lab02/current-2.jpg"><img src="../assets/lab02/current-2.jpg" alt="Language picker with Español among the suggested languages"></a><figcaption><strong>2. Choose Español.</strong> Open the picker and select Español from Suggested languages.</figcaption></figure>
+      <figure><a href="../assets/lab02/current-3.jpg"><img src="../assets/lab02/current-3.jpg" alt="The linked Michael Bublé article in Spanish Wikipedia"></a><figcaption><strong>3. Read in Spanish.</strong> The article and surrounding navigation appear in Spanish.</figcaption></figure>
+    </div>
+    <p>The observed route takes two clicks and has three screen states. Suggested languages make the choice quick once the picker is open. The count communicates availability, while the reader has to infer what the control does. On arrival, the changed text and navigation provide the feedback.</p>
+  </section>
+
+  <section aria-labelledby="proposal"><h2 id="proposal">Proposed experience</h2>
+    <p>Show the current language and offer a direct Spanish shortcut when it is available and matches the reader’s preferred language. Keep an explicit picker for other options. Try the concept below.</p>
+    <div class="demo">
+      <span class="screen-label">Interactive concept · Wikipedia article</span>
+      <h3>Michael Bublé</h3>
+      <p id="demo-status" class="status" role="status" hidden></p>
+      <p id="current-language">Reading in English</p>
+      <div class="actions">
+        <button type="button" id="shortcut" class="primary">Read in Español</button>
+        <button type="button" id="open-picker">Change article language</button>
+      </div>
+      <p id="excerpt" lang="en">Michael Bublé is a Canadian singer and songwriter.</p>
+      <dialog id="picker" aria-labelledby="picker-title">
+        <h3 id="picker-title">Choose an article language</h3>
+        <p>This demo includes two available editions.</p>
+        <div class="actions">
+          <button type="button" data-language="en">English</button>
+          <button type="button" data-language="es">Español</button>
+          <form method="dialog"><button>Cancel</button></form>
+        </div>
+      </dialog>
+    </div>
+    <p>The suggested shortcut takes one click in the example. The picker still takes two. A visible language label and a status message confirm the new edition, and the same shortcut offers a way back.</p>
+  </section>
+
+  <section><h2>Sources</h2><p>Desktop web walkthrough, November 26, 2026. <a href="https://en.wikipedia.org/wiki/Michael_Bubl%C3%A9">English article</a> · <a href="https://es.wikipedia.org/wiki/Michael_Bubl%C3%A9">Spanish article</a>. The comparison is based on one walkthrough.</p></section>
+</main>
+<footer>Lab 02 · Santiago Rodriguez</footer>
+<script>
+const picker = document.querySelector('#picker');
+const pickerButton = document.querySelector('#open-picker');
+const shortcut = document.querySelector('#shortcut');
+const statusMessage = document.querySelector('#demo-status');
+const currentLanguage = document.querySelector('#current-language');
+const excerpt = document.querySelector('#excerpt');
+let language = 'en';
+
+function showEdition(next) {
+  if (picker.open) picker.close();
+  if (next === language) return;
+  language = next;
+  const spanish = language === 'es';
+  const name = spanish ? 'Español' : 'English';
+  currentLanguage.textContent = 'Reading in ' + name;
+  shortcut.textContent = spanish ? 'Back to English' : 'Read in Español';
+  statusMessage.hidden = false;
+  statusMessage.textContent = 'Article language switched to ' + name + '.';
+  excerpt.lang = language;
+  excerpt.textContent = spanish
+    ? 'Michael Bublé es un cantante y compositor canadiense.'
+    : 'Michael Bublé is a Canadian singer and songwriter.';
+  picker.querySelectorAll('[data-language]').forEach(button => {
+    const active = button.dataset.language === language;
+    button.textContent = (button.dataset.language === 'es' ? 'Español' : 'English') + (active ? ' (current)' : '');
+    button.setAttribute('aria-pressed', String(active));
+  });
+}
+shortcut.addEventListener('click', () => showEdition(language === 'en' ? 'es' : 'en'));
+pickerButton.addEventListener('click', () => picker.showModal());
+picker.querySelectorAll('[data-language]').forEach(button => {
+  button.addEventListener('click', () => showEdition(button.dataset.language));
+  button.setAttribute('aria-pressed', String(button.dataset.language === language));
+});
+picker.querySelector('[data-language="en"]').textContent = 'English (current)';
+</script>
+</body>
+</html>
